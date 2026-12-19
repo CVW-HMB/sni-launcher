@@ -1,6 +1,6 @@
 # SNI Launcher
 
-A small macOS app for starting [SNI](https://github.com/CVW-HMB/sni) and the Super Nintendo File Manager
+A small macOS, Windows and Linux app for starting [SNI](https://github.com/CVW-HMB/sni) and the Super Nintendo File Manager
 ([SNFM](https://github.com/CVW-HMB/snfm)) from one window.
 
 - **Start SNI / Restart SNI** starts SNI, or restarts it if it is already running. Restarting stops every
@@ -49,7 +49,7 @@ release. Unzip it anywhere and run `SNI Launcher.exe`.
 - The exes are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then
   **Run anyway**.
 
-## Building
+## Building macOS and Windows packages
 
 The scripts expect sibling checkouts:
 
@@ -75,3 +75,23 @@ autoconf-archive libtool`.
 (`go install github.com/tc-hib/go-winres@latest`).
 
 The version comes from `VERSION`.
+
+## Linux (x86-64)
+
+Extract `SNI-Launcher-v<version>-linux-x64.tar.xz` and run `./sni-launcher` inside the extracted
+directory. Keep the launcher, `sni` and `manage_files` together. The GTK 4 launcher runs on X11
+and Wayland. The bundle includes SNI and SNFM from the same release as the Windows build.
+
+**Open File Manager** reuses a running SNI, including an Archipelago installation. **Restart SNI**
+stops your user's running SNI processes and starts the bundled copy. Closing the launcher leaves
+SNI and the file manager running.
+
+Install `xdotool` to bring an existing file manager window forward on X11. If the window can't be
+activated (for example on native Wayland), the launcher tells you it's already open.
+
+### Building on Linux
+
+Run `./build-linux.sh` with a C compiler, GTK 4 development files, pkg-config, curl, tar, xz and
+sha256sum. On Arch Linux the packages are `base-devel gtk4 curl tar xz coreutils`.
+The script downloads and verifies the Linux SNI release, caches it in `out/` and writes the
+versioned archive there. Set `SNFM_EXE=/path/to/manage_files` to bundle your own SNFM build.
